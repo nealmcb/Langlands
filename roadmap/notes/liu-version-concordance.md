@@ -286,6 +286,17 @@ are of different kinds — an arithmetic one, a complex-geometric one, and an ex
 carrying a classification constraint. In Lean they are structures or `variable` blocks, so they are
 definitions, which must be complete with no `sorry` in data.
 
+## The table beside this note
+
+`liu-version-numbers.csv` gives, for each of the 483 roadmap entries, the kinds of result carrying
+that number in each version: for example `2.1` is a Definition, a Proposition and a Theorem in v1, a
+Set-up in v2, and a Proposition and a Set-up in v3, while `9.13` is a Theorem in v1 and nothing
+afterwards. An empty v3 column means version 3 has no result of that number at all, which is the
+case for 336 of the 483.
+
+It carries no statement text, only numbers and kinds, so it can live in the repository where the
+cross-version table it came from cannot. It is what a version field per entry would be filled from.
+
 ## What would fix this cheaply
 
 A single column in `roadmap/theorems/` recording, for each entry, which version it was read from.
