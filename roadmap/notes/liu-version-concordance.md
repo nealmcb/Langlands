@@ -31,7 +31,8 @@ For the five open tasks that ask for a numbered theorem of version 1, version 3 
 | #62 | Theorem 4.8 | nothing |
 | #63 | Theorem 6.12 | nothing |
 
-`liu-version-numbers.csv` lists, for every entry, the kind of result with that number in versions 2 and 3.
+`liu-version-numbers.csv` lists, for every entry, its page in version 1, and the kind and page of the result with that
+number in versions 2 and 3. Add `--table FILE` to the command below to regenerate it.
 
 ## From version 2 to version 3
 

@@ -80,7 +80,7 @@ def main():
     for v in ("v1", "v2", "v3"):
         ap.add_argument("--" + v, required=True, type=Path, help="extracted text of version " + v[1])
     ap.add_argument("--roadmap", type=Path, help="the roadmap/theorems directory")
-    ap.add_argument("--table", type=Path, help="write the kinds carrying each roadmap number (needs --roadmap)")
+    ap.add_argument("--table", type=Path, help="write kind and PDF page for each roadmap number (needs --roadmap)")
     ap.add_argument("--moves", action="store_true", help="list version 2 results renumbered in version 3")
     args = ap.parse_args()
     if args.table and not args.roadmap:
@@ -116,10 +116,14 @@ def main():
         if args.table:
             with args.table.open("w", newline="") as out:
                 rows = csv.writer(out, lineterminator="\n")
-                rows.writerow(["id", "milestone", "v2", "v3"])
+                rows.writerow(["id", "milestone", "v1_page", "v2", "v2_page", "v3", "v3_page"])
+                page = {v: {n: texts[v].count("\f", 0, position) + 1 for (_, n), position in found.items()}
+                        for v, found in heads.items()}
                 for e in sorted(entries, key=lambda e: key(e["id"])):
-                    rows.writerow([e["id"], e.get("milestone", "")]
-                                  + [" ".join(sorted(carried[v].get(e["id"], []))) for v in ("v2", "v3")])
+                    row = [e["id"], e.get("milestone", ""), page["v1"].get(e["id"], "")]
+                    for v in ("v2", "v3"):
+                        row += [" ".join(carried[v].get(e["id"], [])), page[v].get(e["id"], "")]
+                    rows.writerow(row)
 
 
 if __name__ == "__main__":
